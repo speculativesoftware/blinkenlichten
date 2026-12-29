@@ -26,4 +26,4 @@ curl -X PUT http://plasma-stick.local/api/state \
   -d 'effect=pulse' --data-urlencode 'color=#ff5500'
 ```
 
-Set `ESP_URL=http://plasma-stick.local` in `web/.env.local`, then [start or restart Vite](esp32-c6.md#run-the-tablet-controls). If the name does not resolve, use the IP printed on USB at startup. Remove the override to return to the ESP32.
+Set `ESP_URL=http://plasma-stick.local` in `web/.env.local`, then [start or restart the web controls](esp32-c6.md#run-the-web-controls). If the name does not resolve, use the IP printed on USB at startup. Remove the override to return to the ESP32.
