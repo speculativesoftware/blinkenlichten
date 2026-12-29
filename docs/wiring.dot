@@ -1,0 +1,175 @@
+// Graphviz, fixed positions in points. From the project root:
+// neato -n2 -Tsvg docs/wiring.dot -o docs/wiring.svg
+// neato -n2 -Tpng -Gdpi=144 docs/wiring.dot -o docs/wiring.png
+// neato -n2 -Tpdf -Gsize=11,7.5 docs/wiring.dot -o docs/wiring.pdf
+// The short breaks at the ground bus are insulated crossings, not junctions.
+digraph Blinkenlichten {
+  graph [layout=neato, bgcolor="#ffffff", outputorder=edgesfirst, splines=line, pad=0.25, margin=0];
+  node [shape=plain, fontname="Lato", fontsize=16, fontcolor="#172e42", pin=true];
+  edge [dir=none, penwidth=3, color="#007d71"];
+
+  title [pos="408,865!", label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="0" WIDTH="786">
+    <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="16" COLOR="#007d71"><B>BLINKENLICHTEN   /   PROPOSED WIRING</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="35"><B>Tablet control  ·  100 WS2811 pixels</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="18">One data chain   /   Two 50-pixel strands   /   Regulated 5 V DC</FONT></TD></TR>
+  </TABLE>>];
+  legend [pos="1160,865!", label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="8" CELLPADDING="0">
+    <TR><TD ALIGN="LEFT"><FONT COLOR="#c4363d"><B>━━  +5 V</B></FONT></TD><TD WIDTH="16"></TD><TD ALIGN="LEFT"><FONT COLOR="#394a61"><B>━━  GND</B></FONT></TD><TD WIDTH="16"></TD><TD ALIGN="LEFT"><FONT COLOR="#007d71"><B>━━▶  DATA</B></FONT></TD></TR>
+    <TR><TD COLSPAN="5" ALIGN="LEFT">Solid dot = connection   ·   Gap = wires cross only</TD></TR>
+  </TABLE>>];
+
+  // Component outlines. The labels below sit on their faces.
+  { node [shape=box, fixedsize=true, style="rounded,filled", label="", penwidth=1.8, height=3.0, color="#aac2d0", fillcolor="#f4f8fc"];
+    tablet [pos="100,642!", width=2.5, color="#b6b1db", fillcolor="#f7f5ff"];
+    esp [pos="388,642!", width=2.83333];
+    buffer [pos="683,642!", width=3.25];
+    strandA [pos="1050,642!", width=2.77778, color="#8ec5bd", fillcolor="#effaf7"];
+    strandB [pos="1320,642!", width=2.77778, color="#8ec5bd", fillcolor="#effaf7"];
+    supply [pos="125,358!", width=3.19444, height=3.38889, color="#c5b697", fillcolor="#fff9ec"];
+  }
+  { node [fontsize=23];
+    tabName [pos="100,708!", label=<<B>Tablet</B>>];
+    espName [pos="388,708!", label=<<B>ESP32-C6</B>>];
+    bufName [pos="683,708!", label=<<B>74AHCT125</B>>];
+    nameA [pos="1050,708!", label=<<B>LEDs 1–50</B>>];
+    nameB [pos="1320,708!", label=<<B>LEDs 51–100</B>>];
+    psName [pos="125,399!", label=<<B>5 V  /  10 A</B>>];
+  }
+  { node [fontsize=16, fontcolor="#42586c"];
+    tabInfo [pos="100,675!", label="Web browser"];
+    espInfo [pos="388,675!", label="Wi-Fi client + LED API"];
+    bufInfo [pos="683,675!", label="3.3 V to 5 V buffer"];
+    infoA [pos="1050,675!", label="WS2811  /  A"];
+    infoB [pos="1320,675!", label="WS2811  /  B"];
+    psInfo [pos="125,370!", label="Regulated DC supply"];
+    psLoad [pos="125,285!", label="100 × 60 mA = 6 A\nfull white estimate"];
+    usb [pos="388,590!", label=<<B>USB power only</B>>];
+    end [pos="1373,629!", label="End"];
+    stop [pos="1185,580!", label=<<FONT COLOR="#a32c32" POINT-SIZE="13"><B>NO +5 V</B></FONT>>];
+    join [pos="1185,602!", label=<<FONT POINT-SIZE="13">50 → 51</FONT>>];
+  }
+
+  // Control and pixel data, left to right. The tablet is not electrically connected.
+  tap [pos="100,629!", shape=box, style="rounded,filled", fillcolor="#6452ae", color="#6452ae", fontcolor=white, margin="0.16,0.10", label=<<B>Tap a preset</B>>];
+  browser [pos="100,577!", fontsize=15, label="Separate web app"];
+  radio [pos="238,653!", fontcolor="#6452ae", label=<<B>Wi-Fi</B>>];
+  band [pos="238,607!", fontsize=14, fontcolor="#6452ae", label="2.4 GHz"];
+  { node [fontcolor="#007d71", fontsize=17];
+    gpio [pos="439,629!", label=<<B>GPIO23</B>>];
+    low [pos="528,653!", label="3.3 V"];
+    inp [pos="612,629!", label=<<B>2 · 1A</B>>];
+    out [pos="754,629!", label=<<B>1Y · 3</B>>];
+    high [pos="875,672!", label="5 V data"];
+    resistor [pos="875,629!", shape=box, style="filled", fillcolor=white, color="#007d71", penwidth=2, margin="0.12,0.08", label=<<B>330 Ω</B>>];
+    dinA [pos="982,629!", label=<<B>DIN</B>>];
+    doutA [pos="1107,629!", label=<<B>DOUT</B>>];
+    dinB [pos="1252,629!", label=<<B>DIN</B>>];
+    internalA [pos="1040,629!", label="→"];
+    internalB [pos="1310,629!", label="→"];
+  }
+  rNote [pos="875,588!", fontsize=14, label="Near first DIN"];
+  { node [shape=point, label="", width=0, height=0, style=invis];
+    wifiTx [pos="190,629!"]; wifiRx [pos="286,629!"];
+    dataTx [pos="490,629!"]; dataRx [pos="566,629!"];
+    shifted [pos="800,629!"]; inputA [pos="950,629!"];
+    outputA [pos="1150,629!"]; inputB [pos="1220,629!"];
+  }
+  wifiTx -> wifiRx [dir=forward, color="#6452ae", style=dashed, penwidth=2.5];
+  dataTx -> dataRx [dir=forward];
+  shifted -> resistor;
+  resistor -> inputA [dir=forward];
+  outputA -> inputB [dir=forward];
+
+  // Four physical injection points. +5 V does NOT pass from strand A to B.
+  { node [fontsize=15, fontcolor="#42586c"];
+    aStart [pos="1000,582!", label="Pixel 1"];
+    aEnd [pos="1100,582!", label="Pixel 50"];
+    bStart [pos="1270,582!", label="Pixel 51"];
+    bEnd [pos="1370,582!", label="Pixel 100"];
+  }
+  { node [fontsize=15, fontcolor="#394a61"];
+    espG [pos="332,555!", label=<<B>GND</B>>];
+    bufG [pos="625,555!", label=<<B>1, 7 · GND</B>>];
+    g1 [pos="1025,555!", label=<<B>−</B>>]; g50 [pos="1125,555!", label=<<B>−</B>>];
+    g51 [pos="1295,555!", label=<<B>−</B>>]; g100 [pos="1395,555!", label=<<B>−</B>>];
+    psG [pos="201,450!", label=<<B>GND</B>>];
+  }
+  { node [fontsize=15, fontcolor="#c4363d"];
+    bufV [pos="752,555!", label=<<B>14 · VCC</B>>];
+    p1 [pos="975,555!", label=<<B>+</B>>]; p50 [pos="1075,555!", label=<<B>+</B>>];
+    p51 [pos="1245,555!", label=<<B>+</B>>]; p100 [pos="1345,555!", label=<<B>+</B>>];
+    psV [pos="201,330!", label=<<B>+5 V</B>>];
+  }
+
+  // Common ground, including active-low output enable (pin 1) and buffer GND (pin 7).
+  { node [shape=point, width=0.11, color="#394a61", label=""];
+    gSource [pos="240,450!"]; gEsp [pos="332,534!"]; gBuf [pos="625,534!"];
+    gA1 [pos="1025,534!"]; gA2 [pos="1125,534!"]; gB1 [pos="1295,534!"]; gB2 [pos="1395,534!"];
+    jEsp [pos="332,450!"]; jBuf [pos="625,450!"]; jA1 [pos="1025,450!"]; jA2 [pos="1125,450!"];
+    jB1 [pos="1295,450!"]; jB2 [pos="1395,450!"];
+  }
+  { edge [color="#394a61", penwidth=3.5];
+    gSource -> jEsp -> jBuf -> jA1 -> jA2 -> jB1 -> jB2;
+    gEsp -> jEsp; gBuf -> jBuf; gA1 -> jA1; gA2 -> jA2; gB1 -> jB1; gB2 -> jB2;
+  }
+  groundLabel [pos="476,474!", label=<<B>COMMON GROUND</B>>];
+
+  // DC distribution. Each fuse protects BOTH injection runs of its own zone.
+  { node [shape=box, style="rounded,filled", color="#c4363d", fillcolor="#fff4f3", penwidth=2, margin="0.22,0.12", fontcolor="#a32c32", fontsize=17];
+    f1 [pos="438,370!", label=<<B>F1   /   Strand A</B>>];
+    f2 [pos="438,290!", label=<<B>F2   /   Strand B</B>>];
+  }
+  { node [shape=point, width=0.11, color="#c4363d", label=""];
+    vSource [pos="240,330!"]; split [pos="288,330!"];
+    vBuf [pos="752,534!"]; vA1 [pos="975,534!"]; vA2 [pos="1075,534!"];
+    vB1 [pos="1245,534!"]; vB2 [pos="1345,534!"];
+    feedBuf [pos="752,370!"]; feedA1 [pos="975,370!"]; feedA2 [pos="1075,370!"];
+    feedB1 [pos="1245,290!"]; feedB2 [pos="1345,290!"];
+  }
+  { node [shape=point, width=0, height=0, style=invis, label=""];
+    top [pos="288,370!"]; bottom [pos="288,290!"];
+    // Leave air around the ground line where the +5 V feeds cross it.
+    bLo [pos="752,441!"]; bHi [pos="752,459!"];
+    a1Lo [pos="975,441!"]; a1Hi [pos="975,459!"];
+    a2Lo [pos="1075,441!"]; a2Hi [pos="1075,459!"];
+    b1Lo [pos="1245,441!"]; b1Hi [pos="1245,459!"];
+    b2Lo [pos="1345,441!"]; b2Hi [pos="1345,459!"];
+  }
+  { edge [color="#c4363d", penwidth=3.5];
+    vSource -> split; split -> top -> f1 -> feedBuf -> feedA1 -> feedA2;
+    split -> bottom -> f2 -> feedB1 -> feedB2;
+    feedBuf -> bLo; bHi -> vBuf;
+    feedA1 -> a1Lo; a1Hi -> vA1; feedA2 -> a2Lo; a2Hi -> vA2;
+    feedB1 -> b1Lo; b1Hi -> vB1; feedB2 -> b2Lo; b2Hi -> vB2;
+  }
+  railA [pos="858,394!", fontcolor="#a32c32", label=<<B>A  ·  1 + 50</B>>];
+  railB [pos="858,314!", fontcolor="#a32c32", label=<<B>B  ·  51 + 100</B>>];
+  fuseNote [pos="438,241!", fontsize=15, label="Fit DC fuses close to the supply."];
+  runNote [pos="1000,241!", fontsize=16, label="Run a paired +5 V and GND cable to each injection point."];
+
+  // Installation notes, read left to right.
+  { node [shape=box, style="rounded,filled", penwidth=0, color="#eef3f6", fillcolor="#eef3f6", fixedsize=true, width=6.36, height=2.28, label=""];
+    notes1 [pos="239,102!"]; notes2 [pos="715,102!"]; notes3 [pos="1191,102!"];
+  }
+  note1 [pos="239,102!", label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="2" WIDTH="423">
+    <TR><TD ALIGN="LEFT"><FONT COLOR="#007d71" POINT-SIZE="18"><B>01   /   Controller</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">Power the ESP32 by USB. Connect GND, not</TD></TR>
+    <TR><TD ALIGN="LEFT">the board’s 5 V pin, to the external supply.</TD></TR>
+    <TR><TD ALIGN="LEFT">Set the firmware to 100 pixels on GPIO23.</TD></TR>
+    <TR><TD ALIGN="LEFT">Host the web app separately from the API.</TD></TR>
+  </TABLE>>];
+  note2 [pos="715,102!", label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="2" WIDTH="423">
+    <TR><TD ALIGN="LEFT"><FONT COLOR="#007d71" POINT-SIZE="18"><B>02   /   Buffer and capacitors</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">Ground pin 1 (1OE) to enable the output.</TD></TR>
+    <TR><TD ALIGN="LEFT">Add 100 nF between pins 14 and 7 at the IC.</TD></TR>
+    <TR><TD ALIGN="LEFT">At LED 1, add 1000 µF / 10 V across the rails:</TD></TR>
+    <TR><TD ALIGN="LEFT">positive to +5 V, negative stripe to GND.</TD></TR>
+  </TABLE>>];
+  note3 [pos="1191,102!", label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="2" WIDTH="423">
+    <TR><TD ALIGN="LEFT"><FONT COLOR="#007d71" POINT-SIZE="18"><B>03   /   Power distribution</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">Link 50 to 51 with data and GND only.</TD></TR>
+    <TR><TD ALIGN="LEFT">Keep the two fused +5 V feeds separate.</TD></TR>
+    <TR><TD ALIGN="LEFT">Allow 3 A per strand. Size each fuse for the</TD></TR>
+    <TR><TD ALIGN="LEFT">weakest wire or connector. No breadboard.</TD></TR>
+  </TABLE>>];
+}

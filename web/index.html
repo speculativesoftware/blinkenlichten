@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Blinkenlichten</title>
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/main.ts"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Blinkenlichten</h1>
+        <div role="status"><span>Connecting…</span> <button id="retry" hidden>Retry</button></div>
+      </header>
+      <form>
+        <div class="strip" aria-hidden="true">
+          <span>01</span><span>02</span><span>03</span><span>04</span>
+        </div>
+        <fieldset class="effects">
+          <legend>Animation</legend>
+          <label>
+            <input type="radio" name="effect" value="chase" checked>
+            <svg viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m10-12 6 6-6 6"/></svg>
+            Chase
+          </label>
+          <label>
+            <input type="radio" name="effect" value="pulse">
+            <svg viewBox="0 0 24 24"><path d="M1 12h5l4-9 4 18 4-9h5"/></svg>
+            Pulse
+          </label>
+          <label>
+            <input type="radio" name="effect" value="solid">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="currentColor"/></svg>
+            Solid
+          </label>
+          <label>
+            <input type="radio" name="effect" value="off">
+            <svg viewBox="0 0 24 24"><path d="M12 2v10M6 6a9 9 0 1 0 12 0"/></svg>
+            Off
+          </label>
+        </fieldset>
+        <fieldset class="colors">
+          <legend>Color <output for="color">#ffffff</output></legend>
+          <button type="button" value="#ffffff" aria-label="White"></button>
+          <button type="button" value="#ff513d" aria-label="Red"></button>
+          <button type="button" value="#ffaf21" aria-label="Amber"></button>
+          <button type="button" value="#28d499" aria-label="Mint"></button>
+          <button type="button" value="#397dff" aria-label="Blue"></button>
+          <button type="button" value="#ba67ff" aria-label="Violet"></button>
+          <label><input id="color" type="color" value="#ffffff" aria-label="Custom color"></label>
+        </fieldset>
+      </form>
+      <footer>ESP32-C6 <span>GPIO 23</span> WS2811</footer>
+    </main>
+  </body>
+</html>

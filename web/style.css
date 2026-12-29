@@ -1,0 +1,102 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  color: #242523;
+  background: radial-gradient(#29281c20 .8px, transparent 1px) 0 0 / 16px 16px #eeede7;
+  font: 1rem system-ui, sans-serif;
+}
+
+main {
+  width: min(100%, 40rem);
+  padding: clamp(1rem, 5vw, 2.5rem);
+  border: 1px solid #d6d5cd;
+  border-radius: 1.6rem;
+  box-shadow: inset 0 2px white, 0 4px #d6d5ce, 0 20px 50px #24231216;
+  background: #faf9f5;
+}
+
+header, footer, [role=status], .colors { display: flex; align-items: center; justify-content: space-between; }
+header { flex-wrap: wrap; gap: .75rem; }
+h1 { margin: 0; font-size: clamp(1.5rem, 5vw, 2.2rem); letter-spacing: -.06em; }
+[role=status] { gap: .5rem; font-size: .9rem; color: #555752; }
+[role=status]::before { content: ''; width: .55rem; height: .55rem; border-radius: 50%; background: #19965c; }
+main:has(form[inert]) [role=status]::before { background: #9c9b93; }
+[role=status]:has(button:not([hidden]))::before { background: #e58b29; }
+button, input, label { cursor: pointer; touch-action: manipulation; }
+#retry { font: inherit; background: none; border: 0; padding: .5rem 0; text-decoration: underline; }
+
+/* The four bulbs are a local preview, not telemetry from the strand. */
+.strip {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 1.5rem;
+  padding: clamp(2rem, 6vw, 3.2rem) 0 1.5rem;
+  border-radius: 1rem;
+  box-shadow: inset 0 3px 8px #0009, 0 2px white;
+  background: linear-gradient(165deg, #303434, #141616);
+  color: #adb2ad;
+  font: .78rem monospace;
+  text-align: center;
+}
+.strip span::before {
+  content: '';
+  display: block;
+  width: clamp(2rem, 9vw, 4rem);
+  aspect-ratio: 1;
+  margin-bottom: 1.25rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 20%, #fff4, transparent 36%), #434749;
+  box-shadow: 0 0 0 4px #101212, 0 3px 0 4px #ffffff18;
+}
+@keyframes glow {
+  50% { background-color: var(--led); box-shadow: 0 0 32px var(--led); }
+}
+@keyframes chase {
+  12.5% { background-color: var(--led); box-shadow: 0 0 32px var(--led); }
+  25%, 100% { background-color: #434749; box-shadow: 0 0 0 4px #101212, 0 3px 0 4px #ffffff18; }
+}
+form:has([value=chase]:checked) .strip span::before { animation: chase 20.4s linear infinite; animation-delay: var(--delay, 0s); }
+.strip span:nth-child(2) { --delay: 5.1s; }
+.strip span:nth-child(3) { --delay: 10.2s; }
+.strip span:nth-child(4) { --delay: 15.3s; }
+form:has([value=pulse]:checked) .strip span::before { animation: glow 5.1s linear infinite; }
+form:has([value=solid]:checked) .strip span::before { animation: glow 5.1s -2.55s paused; }
+
+fieldset { margin: 1.75rem 0 0; border: 0; padding: 0; min-width: 0; }
+legend { padding: 0; width: 100%; margin-bottom: .85rem; font-weight: 650; }
+input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; }
+label { position: relative; }
+label:has(:focus-visible), button:focus-visible { outline: 3px solid #306edc; outline-offset: 4px; }
+.effects { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(.35rem, 1.6vw, .8rem); }
+.effects label {
+  display: grid;
+  justify-items: center;
+  gap: .5rem;
+  padding: 1rem 0;
+  border-radius: .8rem;
+  border: 1px solid #d7d6cf;
+  background: white;
+  font-size: .9rem;
+  font-weight: 600;
+}
+.effects label:hover { border-color: currentColor; }
+.effects label:has(:checked) { background: #242523; color: white; border-color: #242523; }
+svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+output { float: right; text-transform: uppercase; font: .9rem monospace; color: #64645f; }
+.colors :is(button, label) {
+  width: min(11%, 3.25rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #0002;
+  padding: 0;
+}
+.colors label { background: conic-gradient(#ff6161, #ffdb5b, #5edd70, #48d8fb, #685aff, #e866ef, #ff6161); }
+.colors [aria-pressed=true], .colors:not(:has([aria-pressed=true])) label {
+  box-shadow: 0 0 0 3px #faf9f5, 0 0 0 5px #242523;
+}
+footer { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid #deded7; font: .8rem monospace; color: #676a66; }
