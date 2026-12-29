@@ -88,7 +88,7 @@ async def handle(reader, writer):
 
 
 def wifi_settings():
-    # Read the same two quoted strings as the ESP32, without executing the file.
+    # Read the two quoted values from the Pico's optional secrets.h.
     settings = {}
     try:
         with open("secrets.h") as source:

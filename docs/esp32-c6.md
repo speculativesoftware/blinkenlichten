@@ -18,7 +18,7 @@ For 5 V data, power the 74AHCT125 at pin 14. Ground pins 1 and 7. Connect GPIO23
 
 ## Run the controller
 
-From the repository root, copy the template **once** if `secrets.h` does not exist:
+For the offline chase, skip Wi-Fi setup. For web controls, copy the [template](../esp32-c6/src/secrets.example.h) once from the project root if `secrets.h` does not exist:
 
 ```sh
 cp esp32-c6/src/secrets.example.h esp32-c6/src/secrets.h
@@ -48,13 +48,11 @@ npm run dev -- --host
 
 Open the **Local** address in a browser on this computer, or the **Network** address on another device on the same network. You can edit the page without uploading new code to the board. In **Preview only**, changes stay in the browser. **Retry** reads the board's current settings.
 
-Vite forwards `/api` to `http://blinkenlichten.local`. If that name does not resolve, put `ESP_URL=http://192.168.1.42` in `web/.env.local` using the board's IP. Restart Vite. Do not put Wi-Fi credentials in `web/`.
+Vite forwards `/api` to `http://blinkenlichten.local`. If that name does not resolve, put `CONTROLLER_URL=http://192.168.1.42` in `web/.env.local` using the board's IP. Restart Vite. Do not put Wi-Fi credentials in `web/`.
 
 <img src="images/tablet-preview.png" alt="Web controls in preview mode with an amber pulse selected" width="350">
 
 ## HTTP API
-
-Use `blinkenlichten.local` for the ESP32 or `plasma-stick.local` for the [Plasma Stick](plasma-stick.md).
 
 ```sh
 curl http://blinkenlichten.local/api/state
@@ -62,7 +60,7 @@ curl -X PUT http://blinkenlichten.local/api/state \
   -d 'effect=pulse' --data-urlencode 'color=#ff5500'
 ```
 
-`PUT` takes both form fields: `effect` (`chase`, `pulse`, `solid`, `off`) and `color` (`#RRGGBB`). Both calls return JSON, for example `{"effect":"pulse","color":"#ff5500"}`. The Plasma Stick also returns `"ledCount":3` for the preview. Invalid settings return HTTP 400.
+`PUT` takes both form fields: `effect` (`chase`, `pulse`, `solid`, `off`) and `color` (`#RRGGBB`). Both calls return JSON, for example `{"effect":"pulse","color":"#ff5500"}`. Invalid settings return HTTP 400.
 
 ## Plan for 100 pixels
 

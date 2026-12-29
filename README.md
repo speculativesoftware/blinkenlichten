@@ -18,10 +18,12 @@ On GitHub, choose **Code → Download ZIP** and unzip the project. Follow your b
 
 The ESP32-C6 and Plasma Stick also accept commands over Wi-Fi. Your computer serves the [web page](web/). Open it in a browser on the same computer, a phone, a tablet or another device.
 
-1. For either board, copy [secrets.example.h](esp32-c6/src/secrets.example.h) to `esp32-c6/src/secrets.h` if it does not exist. Enter your 2.4 GHz Wi-Fi name and password there. Follow the board guide to upload the settings.
-2. Connect all devices to the same trusted network. The controls have no login.
-3. For the **ESP32-C6**, use the default settings. For the **Plasma Stick**, create `web/.env.local` with one line: `ESP_URL=http://plasma-stick.local`.
-4. Install [Node.js LTS](https://nodejs.org/). Open a terminal in the project folder and run:
+Each board works independently. **Skip Wi-Fi setup for offline use.** For web control, follow only your board’s guide:
+
+- [ESP32-C6](docs/esp32-c6.md#run-the-controller): configure Wi-Fi in `esp32-c6/src/` before building.
+- [Plasma Stick](docs/plasma-stick.md#optional-wi-fi): configure Wi-Fi in `plasma-stick/` and copy the settings to the Pico.
+
+Use the same trusted network for all devices. The controls have no login. Install [Node.js LTS](https://nodejs.org/), open a terminal in the project folder and run:
 
 ```sh
 cd web
@@ -31,7 +33,7 @@ npm run dev -- --host
 
 Leave the terminal open. Use the **Local** address on this computer or the **Network** address on another device. Choose a color and try **Pulse**. If you see **Preview only**, the page is not connected to the board.
 
-You can also skip the web page and [send HTTP commands](docs/esp32-c6.md#http-api) from your own program.
+You can also send HTTP commands from your own program. See the [ESP32-C6](docs/esp32-c6.md#http-api) or [Plasma Stick](docs/plasma-stick.md#http-api) examples.
 
 ## FastLED Starter
 
