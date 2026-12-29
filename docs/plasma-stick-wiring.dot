@@ -28,15 +28,16 @@ digraph PlasmaStick {
     controller [pos="190,790!", label=<<B>Plasma Stick 2040 W</B>>];
     nameA [pos="700,790!", label=<<B>A  /  Pixels 1–50</B>>];
     nameB [pos="1200,790!", label=<<B>B  /  Pixels 51–100</B>>];
-    rating [pos="150,448!", label=<<B>5 V DC  /  10 A</B>>];
+    rating [pos="150,464!", label=<<B>5 V DC  /  10 A</B>>];
   }
   usb [pos="190,753!", label="USB power  ·  GP15 → 5 V data"];
   noPower [pos="142,706!", fontcolor="#a32c32", label=<<B>5V: leave open</B>>];
   ground [pos="190,623!", label=<<B>GND</B>>];
-  part [pos="150,408!", label="MEAN WELL LRS-50-5"];
+  part [pos="150,428!", label="Adafruit 658 power brick"];
+  jack [pos="150,400!", label="5.5 × 2.1 mm DC jack"];
   load [pos="150,325!", label="Full white estimate\n100 × 60 mA = 6 A"];
-  minus [pos="220,501!", label=<<B>4  ·  −V</B>>];
-  plus [pos="220,370!", fontcolor="#c4363d", label=<<B>5  ·  +V</B>>];
+  minus [pos="215,501!", label=<<B>Sleeve · GND</B>>];
+  plus [pos="215,370!", fontcolor="#c4363d", label=<<B>Center · +5 V</B>>];
 
   // Only the data path crosses from strand A to B here. Both share the ground bus.
   { node [fontcolor="#007d71"];
@@ -117,9 +118,9 @@ digraph PlasmaStick {
     </TABLE>>];
     note3 [pos="1160,130!", label=<<TABLE BORDER="0" CELLBORDER="0" WIDTH="406">
       <TR><TD ALIGN="LEFT"><FONT COLOR="#007d71"><B>03   /   Supply</B></FONT></TD></TR>
-      <TR><TD ALIGN="LEFT">Have an electrician install the mains side.</TD></TR>
-      <TR><TD ALIGN="LEFT">Check for 5 V DC. Allow 3 A per strand.</TD></TR>
-      <TR><TD ALIGN="LEFT">Fit DC fuses close to +V. Protect the lowest</TD></TR>
+      <TR><TD ALIGN="LEFT">Use a DC jack and feed rated for 10 A.</TD></TR>
+      <TR><TD ALIGN="LEFT">Verify polarity and 5 V. Allow 3 A per strand.</TD></TR>
+      <TR><TD ALIGN="LEFT">Fit fuses near the jack. Protect the lowest</TD></TR>
       <TR><TD ALIGN="LEFT">rated wire or connector on each branch.</TD></TR>
     </TABLE>>];
   }

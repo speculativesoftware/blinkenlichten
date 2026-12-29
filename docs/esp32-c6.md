@@ -66,6 +66,8 @@ curl -X PUT http://blinkenlichten.local/api/state \
 
 [PDF](wiring.pdf) · [SVG](wiring.svg) · [Graphviz source and render commands](wiring.dot)
 
-![Two 50-pixel strands with separate fused supplies and a shared ground](wiring.png)
+![USB-powered ESP32-C6 and one 5 V power brick feeding two fused 50-pixel strands](wiring.png)
 
-Use a separate 5 V supply and fused distribution, not a breadboard. Allow 3 A per strand. Feed both ends of each strand from its own fuse. Connect only data and ground between pixels 50 and 51. Check wire ratings and voltage drop before increasing `kLedCount`.
+At full white, 100 pixels can draw 6 A. Use a regulated 5 V DC power brick such as the [Adafruit 658 (10 A)](https://www.digikey.de/de/products/detail/adafruit-industries-llc/658/5774322). Use a matching 5.5 × 2.1 mm barrel jack and wiring rated for 10 A up to the split. Check for 5 V DC with center positive and sleeve negative, then unplug the supply before wiring.
+
+Power the ESP32 by USB and connect its GND, not its 5 V pin, to the supply. Use one fused branch per strand (3 A load each), not a breadboard. Feed both ends of each strand from its own branch. Connect only data and ground between pixels 50 and 51. Check wire ratings before increasing `kLedCount` to 100. Check the voltage at both strands under load.
