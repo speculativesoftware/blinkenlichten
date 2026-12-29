@@ -2,14 +2,23 @@
 
 ![](./docs/images/blinkenlichten.gif)
 
-- [blinkenlichten @hbk-bs](#blinkenlichten-hbk-bs)
+- [blinkenlichten @fhp](#blinkenlichten-fhp)
+  - [ESP32-C6 experiment (PlatformIO)](#esp32-c6-experiment-platformio)
   - [FastLED Starter](#fastled-starter)
     - [Gotchas to know about LEDs and FastLED](#gotchas-to-know-about-leds-and-fastled)
       - [RGB vs HSV](#rgb-vs-hsv)
       - [Common Ground](#common-ground)
       - [Power Supply](#power-supply)
 
+## ESP32-C6 experiment (PlatformIO)
+
+Control four WS2811 LEDs on GPIO23 from a tablet. The ESP32 runs the animation and a local HTTP API. [Vite serves the controls](web/) from your computer. Without Wi-Fi, the LEDs still fade one at a time.
+
+[Wiring, setup and API examples](docs/esp32-c6.md)
+
 ## FastLED Starter
+
+[Arduino Uno R4 sketch](blinkenlichten.ino) · Use the Arduino IDE for this version, not the PlatformIO configuration above.
 
 Starter sketch to get up and running with the [FastLED](https://github.com/FastLED/FastLED) library and the LEDs we have currently at @hbk-bs (WS2811 Color Order RGB).
 
@@ -18,7 +27,7 @@ Starter sketch to get up and running with the [FastLED](https://github.com/FastL
 > - Make sure to install the FastLED library in the Arduino IDE.
 > - Make sure to install the Board definition for the Arduino Uno R4 in the Arduino IDE.
 > - Make sure to adjust the `NUM_LEDS` to the number of LEDs you are using.
-> - Make sure to adjust the `DATA_PIN` to the pin you are using.
+> - Make sure to adjust the `LED_PIN` to the pin you are using.
 
 ![](./docs/images/fastled_starter_bb.png)
 
