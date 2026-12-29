@@ -4,6 +4,8 @@
 
 - [blinkenlichten @fhp](#blinkenlichten-fhp)
   - [ESP32-C6 experiment (PlatformIO)](#esp32-c6-experiment-platformio)
+  - [Plasma Stick 2040 W (MicroPython)](#plasma-stick-2040-w-micropython)
+  - [Tablet controls](#tablet-controls)
   - [FastLED Starter](#fastled-starter)
     - [Gotchas to know about LEDs and FastLED](#gotchas-to-know-about-leds-and-fastled)
       - [RGB vs HSV](#rgb-vs-hsv)
@@ -12,9 +14,32 @@
 
 ## ESP32-C6 experiment (PlatformIO)
 
-Control four WS2811 LEDs on GPIO23 from a tablet. The ESP32 runs the animation and a local HTTP API. [Vite serves the controls](web/) from your computer. Without Wi-Fi, the LEDs still fade one at a time.
+[C++ and FastLED](esp32-c6/src/main.cpp) drive four WS2811 LEDs on **GPIO23**. Run `pio run` from the repository root to build the 8 MB version.
 
-[Wiring, setup and API examples](docs/esp32-c6.md)
+[Wiring and upload](docs/esp32-c6.md) · `http://blinkenlichten.local/api/state`
+
+## Plasma Stick 2040 W (MicroPython)
+
+[MicroPython](plasma-stick/main.py) drives three WS2811 LEDs on **GP15**. Connect DIN to `DATA`. Copy `main.py` to the Pico W with `mpremote` and reset the board.
+
+[Wiring and installation](docs/plasma-stick.md) · `http://plasma-stick.local/api/state`
+
+## Tablet controls
+
+Both boards run the animation locally. Without Wi-Fi, the LEDs fade one at a time.
+
+1. If `esp32-c6/src/secrets.h` is missing, copy [secrets.example.h](esp32-c6/src/secrets.example.h) to that path. Set your 2.4 GHz Wi-Fi credentials in `secrets.h`. Git ignores it.
+2. Upload using the board guide above. Use the same trusted network for the board, computer and tablet. The API has no login.
+3. For the Plasma Stick, set `ESP_URL=http://plasma-stick.local` in `web/.env.local`. Remove this line for the ESP32.
+4. Start [Vite](web/) on the computer and open its **Network** URL on the tablet.
+
+```sh
+cd web
+npm ci
+npm run dev -- --host
+```
+
+Choose **Chase**, **Pulse**, **Solid** or **Off** and a color. Edit the controls without reflashing the board. [HTTP examples](docs/esp32-c6.md#http-api)
 
 ## FastLED Starter
 

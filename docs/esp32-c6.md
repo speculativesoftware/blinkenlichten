@@ -54,13 +54,15 @@ Vite forwards `/api` to `http://blinkenlichten.local`. If that name does not res
 
 ## HTTP API
 
+Use `blinkenlichten.local` for the ESP32 or `plasma-stick.local` for the [Plasma Stick](plasma-stick.md).
+
 ```sh
 curl http://blinkenlichten.local/api/state
 curl -X PUT http://blinkenlichten.local/api/state \
   -d 'effect=pulse' --data-urlencode 'color=#ff5500'
 ```
 
-`PUT` takes both form fields: `effect` (`chase`, `pulse`, `solid`, `off`) and `color` (`#RRGGBB`). Both calls return JSON, for example `{"effect":"pulse","color":"#ff5500"}`. Invalid settings return HTTP 400.
+`PUT` takes both form fields: `effect` (`chase`, `pulse`, `solid`, `off`) and `color` (`#RRGGBB`). Both calls return JSON, for example `{"effect":"pulse","color":"#ff5500"}`. The Plasma Stick also returns `"ledCount":3` for the preview. Invalid settings return HTTP 400.
 
 ## Plan for 100 pixels
 

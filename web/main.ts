@@ -24,9 +24,10 @@ async function sync(method: 'GET' | 'PUT') {
       body: read ? undefined : new URLSearchParams({ effect: form.effect.value, color: color.value }),
       signal: AbortSignal.timeout(3500),
     })
-    if (!response.ok) throw new Error('ESP32 unavailable')
+    if (!response.ok) throw new Error('LED controller unavailable')
     if (read) {
       const state = await response.json()
+      form.dataset.ledCount = state.ledCount ?? 4
       form.effect.value = state.effect
       color.value = state.color
       preview()

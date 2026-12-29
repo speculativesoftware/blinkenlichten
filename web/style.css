@@ -30,7 +30,7 @@ main:has(form[inert]) [role=status]::before, [role=status]:has(button:not([hidde
 button, input, label { cursor: pointer; touch-action: manipulation; }
 #retry { font: inherit; text-transform: inherit; color: black; background: white; border: var(--rule); padding: .5rem; }
 
-/* The line connects the four pixels in the local preview. */
+/* The preview defaults to the four-pixel ESP32 setup. */
 .strip {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -64,7 +64,11 @@ button, input, label { cursor: pointer; touch-action: manipulation; }
 }
 @keyframes pulse { 50% { background: var(--led); } }
 @keyframes chase { 12.5% { background: var(--led); } 25%, 100% { background: black; } }
-form:has([value=chase]:checked) .strip span::before { animation: chase 20.4s linear var(--delay, 0s) infinite; }
+@keyframes chase3 { 16.67% { background: var(--led); } 33.33%, 100% { background: black; } }
+form[data-led-count="3"] .strip { grid-template-columns: repeat(3, 1fr); --chase: chase3 15.3s; }
+form[data-led-count="3"] .strip span:nth-child(4),
+form[data-led-count="3"] .strip span:nth-child(3)::after { display: none; }
+form:has([value=chase]:checked) .strip span::before { animation: var(--chase, chase 20.4s) linear var(--delay, 0s) infinite; }
 .strip span:nth-child(2) { --delay: 5.1s; }
 .strip span:nth-child(3) { --delay: 10.2s; }
 .strip span:nth-child(4) { --delay: 15.3s; }
