@@ -15,7 +15,7 @@ mpremote connect /dev/ttyACM3 fs cp main.py :main.py
 mpremote connect /dev/ttyACM3 reset
 ```
 
-The three LEDs should fade in and out one at a time.
+The three LEDs should fade in and out one at a time. For two 50-pixel strands, use the [100-pixel wiring plan](#plan-for-100-pixels) instead.
 
 ## Optional Wi-Fi
 
@@ -41,3 +41,16 @@ curl -X PUT http://plasma-stick.local/api/state \
 ## Optional web controls
 
 Set `CONTROLLER_URL=http://plasma-stick.local` in `web/.env.local`, then [start or restart the web controls](../README.md#web-controls-optional). If the name does not resolve, use the IP printed on USB at startup.
+
+## Plan for 100 pixels
+
+[PDF (A4)](plasma-stick-wiring.pdf) · [SVG](plasma-stick-wiring.svg) · [Graphviz source and render commands](plasma-stick-wiring.dot)
+
+![USB-powered Plasma Stick with two separately fused 50-pixel strands powered at both ends](plasma-stick-wiring.png)
+
+Use **5 V pixels**. At 60 mA per pixel, 100 pixels draw about 6 A (30 W) at full white. The [MEAN WELL LRS-50-5](https://www.reichelt.de/de/de/shop/produkt/schaltnetzteil_geschlossen_50_w_5_v_10_a-202960) supplies 5 V DC at up to 10 A (50 W). Have an electrician install it in a ventilated enclosure with protective earth and covered mains terminals.
+
+1. Verify 5 V DC between terminal 5 (`+V`) and terminal 4 (`−V`). Disconnect power before wiring.
+2. Power the Stick by USB. Connect only `DATA` and `GND`. **Leave `5V` disconnected**: it connects directly to USB power on the [board schematic](https://cdn.shopify.com/s/files/1/0174/1800/files/plasma_stick_schematic.pdf?v=1667910096).
+3. Feed both ends of each strand from its own fused branch. Connect only data and ground between pixels 50 and 51. Use `−V` for the common ground, not the protective earth terminal.
+4. Set `LED_COUNT = 100` in `main.py` and upload it. Check the voltage at each strand under load.
