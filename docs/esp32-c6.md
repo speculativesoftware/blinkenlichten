@@ -1,6 +1,6 @@
 # ESP32-C6 and four WS2811 LEDs
 
-[FastLED](../esp32-c6/src/main.cpp) drives four RGB pixels on GPIO23 at brightness 64/255. The ESP32 runs the animation. Your computer serves the [tablet controls](../web/).
+[FastLED](../esp32-c6/src/main.cpp) drives four RGB pixels on GPIO23 at brightness 64/255. The ESP32 runs the animation. Your computer serves the optional [web controls](../web/).
 
 ## Wire the LEDs
 
@@ -18,7 +18,7 @@ For 5 V data, power the 74AHCT125 at pin 14. Ground pins 1 and 7. Connect GPIO23
 
 ## Run the controller
 
-From the repository root, copy the template **once** if `secrets.h` does not exist:
+For the offline chase, skip Wi-Fi setup. For web controls, copy the [template](../esp32-c6/src/secrets.example.h) once from the project root if `secrets.h` does not exist:
 
 ```sh
 cp esp32-c6/src/secrets.example.h esp32-c6/src/secrets.h
@@ -36,9 +36,9 @@ pio device monitor -p /dev/ttyACM3 -b 115200
 
 The default is the 8 MB DevKitC profile. For the 4 MB DevKitM add `-e esp32-c6-devkitm-1` to `pio run`. Press RESET with the monitor open to see the IP address.
 
-## Run the tablet controls
+## Run the web controls
 
-Connect the computer, tablet and ESP32 to the same network. Use a current Node.js LTS.
+Connect the board and computer to the same network. Install [Node.js LTS](https://nodejs.org/). From the project folder, run:
 
 ```sh
 cd web
@@ -46,11 +46,11 @@ npm ci
 npm run dev -- --host
 ```
 
-Open Vite's **Network** URL on the tablet. Edit the HTML, CSS or TypeScript without flashing the ESP32. In **Preview only**, changes stay in the browser. **Retry** reads the board's current settings.
+Open the **Local** address in a browser on this computer, or the **Network** address on another device on the same network. You can edit the page without uploading new code to the board. In **Preview only**, changes stay in the browser. **Retry** reads the board's current settings.
 
-Vite forwards `/api` to `http://blinkenlichten.local`. If that name does not resolve, put `ESP_URL=http://192.168.1.42` in `web/.env.local` using the board's IP. Restart Vite. Do not put Wi-Fi credentials in `web/`.
+Vite forwards `/api` to `http://blinkenlichten.local`. If that name does not resolve, put `CONTROLLER_URL=http://192.168.1.42` in `web/.env.local` using the board's IP. Restart Vite. Do not put Wi-Fi credentials in `web/`.
 
-<img src="images/tablet-preview.png" alt="Tablet in preview mode with an amber pulse selected" width="350">
+<img src="images/tablet-preview.png" alt="Web controls in preview mode with an amber pulse selected" width="350">
 
 ## HTTP API
 

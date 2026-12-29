@@ -1,41 +1,59 @@
 # blinkenlichten @fhp
 
-![](./docs/images/blinkenlichten.gif)
+These examples light up a string of 5 V WS2811 LEDs. Each LED can show a different color. The board runs the animation, even without Wi-Fi.
 
-- [blinkenlichten @fhp](#blinkenlichten-fhp)
-  - [ESP32-C6 experiment (PlatformIO)](#esp32-c6-experiment-platformio)
-  - [FastLED Starter](#fastled-starter)
-    - [Gotchas to know about LEDs and FastLED](#gotchas-to-know-about-leds-and-fastled)
-      - [RGB vs HSV](#rgb-vs-hsv)
-      - [Common Ground](#common-ground)
-      - [Power Supply](#power-supply)
+![LED animation](./docs/images/blinkenlichten.gif)
 
-## ESP32-C6 experiment (PlatformIO)
+## Choose one board
 
-Control four WS2811 LEDs on GPIO23 from a tablet. The ESP32 runs the animation and a local HTTP API. [Vite serves the controls](web/) from your computer. Without Wi-Fi, the LEDs still fade one at a time.
+| Board and setup guide | Code | LEDs | Data pin |
+| --- | --- | ---: | --- |
+| [ESP32-C6](docs/esp32-c6.md) | [C++ with PlatformIO](esp32-c6/src/main.cpp) | 4 | GPIO23 |
+| [Plasma Stick 2040 W](docs/plasma-stick.md) | [MicroPython](plasma-stick/main.py) | 3 | DATA (GP15) |
+| [Arduino Uno R4](#fastled-starter) | [Arduino IDE](blinkenlichten.ino) | 30 | D3 |
 
-[Wiring, setup and API examples](docs/esp32-c6.md)
+On GitHub, choose **Code → Download ZIP** and unzip the project. Follow your board’s guide to wire the LEDs and upload the code. The LEDs should fade in and out one at a time.
+
+## Web controls (optional)
+
+The ESP32-C6 and Plasma Stick also accept commands over Wi-Fi. Your computer serves the [web page](web/). Open it in a browser on the same computer, a phone, a tablet or another device.
+
+Each board works independently. **Skip Wi-Fi setup for offline use.** For web control, follow only your board’s guide:
+
+- [ESP32-C6](docs/esp32-c6.md#run-the-controller): configure Wi-Fi in `esp32-c6/src/` before building.
+- [Plasma Stick](docs/plasma-stick.md#optional-wi-fi): configure Wi-Fi in `plasma-stick/` and copy the settings to the Pico.
+
+Use the same trusted network for all devices. The controls have no login. Install [Node.js LTS](https://nodejs.org/), open a terminal in the project folder and run:
+
+```sh
+cd web
+npm ci
+npm run dev -- --host
+```
+
+Leave the terminal open. Use the **Local** address on this computer or the **Network** address on another device. Choose a color and try **Pulse**. If you see **Preview only**, the page is not connected to the board.
+
+You can also send HTTP commands from your own program. See the [ESP32-C6](docs/esp32-c6.md#http-api) or [Plasma Stick](docs/plasma-stick.md#http-api) examples.
 
 ## FastLED Starter
 
-[Arduino Uno R4 sketch](blinkenlichten.ino) · Use the Arduino IDE for this version, not the PlatformIO configuration above.
+The Arduino Uno R4 example runs without web controls.
 
-Starter sketch to get up and running with the [FastLED](https://github.com/FastLED/FastLED) library and the LEDs we have currently at @hbk-bs (WS2811 Color Order RGB).
+1. Disconnect power. Wire D3 through a 330 Ω resistor to the first LED’s data input (`DIN`). Connect the board and LEDs to a common ground.
+2. Power the Uno by USB and the LEDs with a 5 V supply. **Skip the red wire to VIN in the diagram.**
+3. In the [Arduino IDE](https://www.arduino.cc/en/software/), install Arduino UNO R4 Boards and the [FastLED](https://github.com/FastLED/FastLED) library.
+4. Rename the project folder to `blinkenlichten` and open [blinkenlichten.ino](blinkenlichten.ino). Set `NUM_LEDS` to your LED count and `LED_PIN` to your data pin.
+5. Select your board and port, then click **Upload**.
 
-> [!IMPORTANT]
->
-> - Make sure to install the FastLED library in the Arduino IDE.
-> - Make sure to install the Board definition for the Arduino Uno R4 in the Arduino IDE.
-> - Make sure to adjust the `NUM_LEDS` to the number of LEDs you are using.
-> - Make sure to adjust the `LED_PIN` to the pin you are using.
+![Arduino Uno wiring for a 5 V LED strip](./docs/images/fastled_starter_bb.png)
 
-![](./docs/images/fastled_starter_bb.png)
-
-### Gotchas to know about LEDs and FastLED
+### LED basics
 
 #### RGB vs HSV
 
-Even when it has HSV built in it uses a range of 0 to 255 for all the values rather then 360, 100, 100 what we are used from using p5.js or Processing. Here are two sketches (p5.js and Processing) to convert these colors.
+RGB describes red, green and blue. HSV describes hue, saturation and brightness. FastLED uses 0–255 for each HSV value. These examples convert hue from 0–360 and saturation and brightness from 0–100.
+
+In p5.js:
 
 ```js
 let h = 330;
@@ -50,12 +68,12 @@ function setup() {
 	background(c);
 	fill(0); // black text
 	text(`H: ${floor(map(h, 0, 360, 0, 255))}`, 10, 10);
-	text(`S: ${floor(map(s, 0, 360, 0, 255))}`, 10, 30);
-	text(`B: ${floor(map(b, 0, 360, 0, 255))}`, 10, 50);
+	text(`S: ${floor(map(s, 0, 100, 0, 255))}`, 10, 30);
+	text(`B: ${floor(map(b, 0, 100, 0, 255))}`, 10, 50);
 }
 ```
 
-Same thing for Processing.
+In Processing:
 
 ```java
 float h = 330;
@@ -65,18 +83,18 @@ colorMode(HSB, 360, 100, 100);
 color c = color(h,s,b);
 
 background(c);
-text("H: "+floor( map(h, 0, 360, 0, 255)), 10, 20);
-text("S: "+floor( map(s, 0, 360, 0, 255)), 10, 40);
-text("B: "+ floor(map(b, 0, 360, 0, 255)), 10, 6
+text("H: "+floor(map(h, 0, 360, 0, 255)), 10, 20);
+text("S: "+floor(map(s, 0, 100, 0, 255)), 10, 40);
+text("B: "+floor(map(b, 0, 100, 0, 255)), 10, 60);
 ```
 
 #### Common Ground
 
-When using an external power supply the LEDs, the board and the supply need to be connected on their GND (it is called common ground). If not the LEDs will be wonky.
+Connect the board’s ground (`GND`), the LEDs’ ground and the power supply’s negative terminal. This gives the data signal a shared reference.
 
 #### Power Supply
 
-We currently have 5V 2A power supplies at hand. This means we can run around 30 LEDs at full capacity. If you need more LEDs add more Amps.
+Each LED below can draw up to 60 mA at full white. A 5 V, 2 A supply can power about 30 of these LEDs.
 
 ```plain
 Total length: 40 meters
@@ -97,4 +115,4 @@ Current per LED = 0,3W ÷ 5V = 0,06A = 60mA
 - LEDS: https://amzn.eu/d/d1sZh2n
 - Power Supply: https://amzn.eu/d/efzY4bn
 
-To learn more about connecting LEDs (why the capacitor on the power supply, why the resistor on the data pin) read Adafruits [LED überguide!](https://learn.adafruit.com/adafruit-neopixel-uberguide/powering-neopixels)
+[Adafruit’s wiring guide](https://learn.adafruit.com/adafruit-neopixel-uberguide/powering-neopixels) explains the capacitor and data resistor.

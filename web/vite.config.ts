@@ -1,11 +1,11 @@
 import { defineConfig, loadEnv } from 'vite'
 
 export default defineConfig(({ mode }) => {
-  const { ESP_URL = 'http://blinkenlichten.local' } = loadEnv(mode, '.', 'ESP_')
+  const target = loadEnv(mode, '.', 'CONTROLLER_').CONTROLLER_URL || 'http://blinkenlichten.local'
   return {
     server: {
       proxy: {
-        '/api': { target: ESP_URL, changeOrigin: true, proxyTimeout: 3000 },
+        '/api': { target, changeOrigin: true, proxyTimeout: 3000 },
       },
     },
   }
