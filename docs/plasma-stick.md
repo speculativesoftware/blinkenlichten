@@ -46,11 +46,11 @@ Set `CONTROLLER_URL=http://plasma-stick.local` in `web/.env.local`, then [start 
 
 [PDF (A4)](plasma-stick-wiring.pdf) · [SVG](plasma-stick-wiring.svg) · [Graphviz source and render commands](plasma-stick-wiring.dot)
 
-![USB-powered Plasma Stick with two separately fused 50-pixel strands powered at both ends](plasma-stick-wiring.png)
+![USB-powered Plasma Stick and one 5 V power brick feeding two fused 50-pixel strands](plasma-stick-wiring.png)
 
-Use **5 V pixels**. At 60 mA per pixel, 100 pixels draw about 6 A (30 W) at full white. The [MEAN WELL LRS-50-5](https://www.reichelt.de/de/de/shop/produkt/schaltnetzteil_geschlossen_50_w_5_v_10_a-202960) supplies 5 V DC at up to 10 A (50 W). Have an electrician install it in a ventilated enclosure with protective earth and covered mains terminals.
+Use **5 V pixels**. At 60 mA per pixel, 100 pixels draw about 6 A (30 W) at full white. Use a regulated 5 V DC power brick such as the [Adafruit 658 (10 A)](https://www.digikey.de/de/products/detail/adafruit-industries-llc/658/5774322).
 
-1. Verify 5 V DC between terminal 5 (`+V`) and terminal 4 (`−V`). Disconnect power before wiring.
+1. Use a matching 5.5 × 2.1 mm barrel jack and wiring rated for 10 A up to the split. Check for 5 V DC with center positive and sleeve negative, then unplug the supply before wiring.
 2. Power the Stick by USB. Connect only `DATA` and `GND`. **Leave `5V` disconnected**: it connects directly to USB power on the [board schematic](https://cdn.shopify.com/s/files/1/0174/1800/files/plasma_stick_schematic.pdf?v=1667910096).
-3. Feed both ends of each strand from its own fused branch. Connect only data and ground between pixels 50 and 51. Use `−V` for the common ground, not the protective earth terminal.
+3. Feed both ends of each strand from its own fused branch (3 A load each). Use the jack’s sleeve for the common ground. Connect only data and ground between pixels 50 and 51.
 4. Set `LED_COUNT = 100` in `main.py` and upload it. Check the voltage at each strand under load.

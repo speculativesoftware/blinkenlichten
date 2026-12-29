@@ -94,7 +94,7 @@ Connect the board’s ground (`GND`), the LEDs’ ground and the power supply’
 
 #### Power Supply
 
-Each LED below can draw up to 60 mA at full white. A 5 V, 2 A supply can power about 30 of these LEDs.
+Each LED below can draw up to 60 mA at full white. Use a regulated 5 V DC plug-in supply rated above the total LED current. A 2 A supply can power about 30 of these LEDs. For 100 LEDs (about 6 A), use a supply such as the [Adafruit 658 (5 V, 10 A)](https://www.digikey.de/de/products/detail/adafruit-industries-llc/658/5774322) with the fused wiring shown in the [ESP32-C6](docs/esp32-c6.md#plan-for-100-pixels) or [Plasma Stick](docs/plasma-stick.md#plan-for-100-pixels) guide.
 
 ```plain
 Total length: 40 meters
@@ -113,6 +113,5 @@ Current per LED = 0,3W ÷ 5V = 0,06A = 60mA
 ```
 
 - LEDS: https://amzn.eu/d/d1sZh2n
-- Power Supply: https://amzn.eu/d/efzY4bn
 
 [Adafruit’s wiring guide](https://learn.adafruit.com/adafruit-neopixel-uberguide/powering-neopixels) explains the capacitor and data resistor.

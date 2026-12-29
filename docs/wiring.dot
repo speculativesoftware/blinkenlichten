@@ -33,7 +33,7 @@ digraph Blinkenlichten {
     bufName [pos="683,708!", label=<<B>74AHCT125</B>>];
     nameA [pos="1050,708!", label=<<B>LEDs 1–50</B>>];
     nameB [pos="1320,708!", label=<<B>LEDs 51–100</B>>];
-    psName [pos="125,399!", label=<<B>5 V  /  10 A</B>>];
+    psName [pos="125,412!", label=<<B>5 V DC  /  10 A</B>>];
   }
   { node [fontsize=16, fontcolor="#42586c"];
     tabInfo [pos="100,675!", label="Web browser"];
@@ -41,7 +41,8 @@ digraph Blinkenlichten {
     bufInfo [pos="683,675!", label="3.3 V to 5 V buffer"];
     infoA [pos="1050,675!", label="WS2811  /  A"];
     infoB [pos="1320,675!", label="WS2811  /  B"];
-    psInfo [pos="125,370!", label="Regulated DC supply"];
+    psInfo [pos="125,384!", label="Adafruit 658 power brick"];
+    psJack [pos="125,356!", label="5.5 × 2.1 mm DC jack"];
     psLoad [pos="125,285!", label="100 × 60 mA = 6 A\nfull white estimate"];
     usb [pos="388,590!", label=<<B>USB power only</B>>];
     end [pos="1373,629!", label="End"];
@@ -92,13 +93,13 @@ digraph Blinkenlichten {
     bufG [pos="625,555!", label=<<B>1, 7 · GND</B>>];
     g1 [pos="1025,555!", label=<<B>−</B>>]; g50 [pos="1125,555!", label=<<B>−</B>>];
     g51 [pos="1295,555!", label=<<B>−</B>>]; g100 [pos="1395,555!", label=<<B>−</B>>];
-    psG [pos="201,450!", label=<<B>GND</B>>];
+    psG [pos="173,450!", label=<<B>Sleeve · GND</B>>];
   }
   { node [fontsize=15, fontcolor="#c4363d"];
     bufV [pos="752,555!", label=<<B>14 · VCC</B>>];
     p1 [pos="975,555!", label=<<B>+</B>>]; p50 [pos="1075,555!", label=<<B>+</B>>];
     p51 [pos="1245,555!", label=<<B>+</B>>]; p100 [pos="1345,555!", label=<<B>+</B>>];
-    psV [pos="201,330!", label=<<B>+5 V</B>>];
+    psV [pos="173,330!", label=<<B>Center · +5 V</B>>];
   }
 
   // Common ground, including active-low output enable (pin 1) and buffer GND (pin 7).
@@ -144,7 +145,7 @@ digraph Blinkenlichten {
   }
   railA [pos="858,394!", fontcolor="#a32c32", label=<<B>A  ·  1 + 50</B>>];
   railB [pos="858,314!", fontcolor="#a32c32", label=<<B>B  ·  51 + 100</B>>];
-  fuseNote [pos="438,241!", fontsize=15, label="Fit DC fuses close to the supply."];
+  fuseNote [pos="438,241!", fontsize=15, label="Fit DC fuses close to the jack."];
   runNote [pos="1000,241!", fontsize=16, label="Run a paired +5 V and GND cable to each injection point."];
 
   // Installation notes, read left to right.
@@ -169,7 +170,8 @@ digraph Blinkenlichten {
     <TR><TD ALIGN="LEFT"><FONT COLOR="#007d71" POINT-SIZE="18"><B>03   /   Power distribution</B></FONT></TD></TR>
     <TR><TD ALIGN="LEFT">Link 50 to 51 with data and GND only.</TD></TR>
     <TR><TD ALIGN="LEFT">Keep the two fused +5 V feeds separate.</TD></TR>
+    <TR><TD ALIGN="LEFT">Use a DC jack and feed rated for 10 A.</TD></TR>
     <TR><TD ALIGN="LEFT">Allow 3 A per strand. Size each fuse for the</TD></TR>
-    <TR><TD ALIGN="LEFT">weakest wire or connector. No breadboard.</TD></TR>
+    <TR><TD ALIGN="LEFT">lowest-rated wire or connector. No breadboard.</TD></TR>
   </TABLE>>];
 }
