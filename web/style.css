@@ -1,102 +1,129 @@
-* { box-sizing: border-box; }
+* { box-sizing: border-box; border-radius: 0; }
 
 body {
   margin: 0;
   min-height: 100svh;
   display: grid;
   place-items: center;
-  padding: 1rem;
-  color: #242523;
-  background: radial-gradient(#29281c20 .8px, transparent 1px) 0 0 / 16px 16px #eeede7;
-  font: 1rem system-ui, sans-serif;
+  padding: clamp(1rem, 3vmin, 2rem);
+  background: white;
+  color: black;
+  font: 1rem Arial, Helvetica, sans-serif;
 }
 
 main {
-  width: min(100%, 40rem);
-  padding: clamp(1rem, 5vw, 2.5rem);
-  border: 1px solid #d6d5cd;
-  border-radius: 1.6rem;
-  box-shadow: inset 0 2px white, 0 4px #d6d5ce, 0 20px 50px #24231216;
-  background: #faf9f5;
+  container-type: inline-size;
+  width: min(100%, 41rem);
+  --rule: 2px solid black;
+  --space: clamp(1rem, 3.5cqi, 1.5rem);
 }
 
-header, footer, [role=status], .colors { display: flex; align-items: center; justify-content: space-between; }
-header { flex-wrap: wrap; gap: .75rem; }
-h1 { margin: 0; font-size: clamp(1.5rem, 5vw, 2.2rem); letter-spacing: -.06em; }
-[role=status] { gap: .5rem; font-size: .9rem; color: #555752; }
-[role=status]::before { content: ''; width: .55rem; height: .55rem; border-radius: 50%; background: #19965c; }
-main:has(form[inert]) [role=status]::before { background: #9c9b93; }
-[role=status]:has(button:not([hidden]))::before { background: #e58b29; }
+header, [role=status] { display: flex; align-items: center; justify-content: space-between; }
+header { padding-bottom: .75rem; gap: .5rem; flex-wrap: wrap; border-bottom: var(--rule); }
+h1 { margin: 0; font: bold 1rem 'Courier New', monospace; }
+h1 a { color: inherit; text-underline-offset: .2em; }
+h1 a:hover { background: black; color: white; }
+[role=status], legend, .strip { font: bold .9rem 'Courier New', monospace; text-transform: uppercase; }
+[role=status] { gap: .55rem; }
+[role=status]::before { content: ''; width: .75rem; height: .75rem; border: var(--rule); background: black; }
+main:has(form[inert]) [role=status]::before, [role=status]:has(button:not([hidden]))::before { background: white; }
 button, input, label { cursor: pointer; touch-action: manipulation; }
-#retry { font: inherit; background: none; border: 0; padding: .5rem 0; text-decoration: underline; }
+#retry { font: inherit; text-transform: inherit; color: black; background: white; border: var(--rule); padding: .5rem; }
 
-/* The four bulbs are a local preview, not telemetry from the strand. */
+/* The line connects the four pixels in the local preview. */
 .strip {
-  display: flex;
-  justify-content: space-around;
-  margin-top: 1.5rem;
-  padding: clamp(2rem, 6vw, 3.2rem) 0 1.5rem;
-  border-radius: 1rem;
-  box-shadow: inset 0 3px 8px #0009, 0 2px white;
-  background: linear-gradient(165deg, #303434, #141616);
-  color: #adb2ad;
-  font: .78rem monospace;
-  text-align: center;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: var(--space) 0;
+  border-bottom: var(--rule);
+  --pixel: min(14cqi, 5.25rem);
+}
+.strip span {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: .8rem;
+}
+.strip span:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--pixel) / 2);
+  left: 50%;
+  width: 100%;
+  border-top: var(--rule);
 }
 .strip span::before {
   content: '';
-  display: block;
-  width: clamp(2rem, 9vw, 4rem);
+  z-index: 1;
+  width: var(--pixel);
   aspect-ratio: 1;
-  margin-bottom: 1.25rem;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 20%, #fff4, transparent 36%), #434749;
-  box-shadow: 0 0 0 4px #101212, 0 3px 0 4px #ffffff18;
+  background: black;
+  outline: var(--rule);
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 clamp(5px, 1cqi, 8px) white;
 }
-@keyframes glow {
-  50% { background-color: var(--led); box-shadow: 0 0 32px var(--led); }
-}
-@keyframes chase {
-  12.5% { background-color: var(--led); box-shadow: 0 0 32px var(--led); }
-  25%, 100% { background-color: #434749; box-shadow: 0 0 0 4px #101212, 0 3px 0 4px #ffffff18; }
-}
-form:has([value=chase]:checked) .strip span::before { animation: chase 20.4s linear infinite; animation-delay: var(--delay, 0s); }
+@keyframes pulse { 50% { background: var(--led); } }
+@keyframes chase { 12.5% { background: var(--led); } 25%, 100% { background: black; } }
+form:has([value=chase]:checked) .strip span::before { animation: chase 20.4s linear var(--delay, 0s) infinite; }
 .strip span:nth-child(2) { --delay: 5.1s; }
 .strip span:nth-child(3) { --delay: 10.2s; }
 .strip span:nth-child(4) { --delay: 15.3s; }
-form:has([value=pulse]:checked) .strip span::before { animation: glow 5.1s linear infinite; }
-form:has([value=solid]:checked) .strip span::before { animation: glow 5.1s -2.55s paused; }
+form:has([value=pulse]:checked) .strip span::before { animation: pulse 5.1s linear infinite; }
+form:has([value=solid]:checked) .strip span::before { background: var(--led); }
 
-fieldset { margin: 1.75rem 0 0; border: 0; padding: 0; min-width: 0; }
-legend { padding: 0; width: 100%; margin-bottom: .85rem; font-weight: 650; }
+fieldset { display: grid; margin: var(--space) 0; padding: 0; border: 0; min-width: 0; gap: clamp(4px, 1.25cqi, 10px); }
+legend { padding: 0; margin-bottom: .75rem; width: 100%; }
+output { float: right; }
 input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; }
 label { position: relative; }
-label:has(:focus-visible), button:focus-visible { outline: 3px solid #306edc; outline-offset: 4px; }
-.effects { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(.35rem, 1.6vw, .8rem); }
+label:has(:focus-visible), button:focus-visible { outline: var(--rule); outline-offset: 3px; }
+.effects { grid-template-columns: repeat(4, 1fr); }
 .effects label {
-  display: grid;
-  justify-items: center;
-  gap: .5rem;
-  padding: 1rem 0;
-  border-radius: .8rem;
-  border: 1px solid #d7d6cf;
-  background: white;
-  font-size: .9rem;
-  font-weight: 600;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .55rem;
+  padding: clamp(.85rem, 2.4cqi, 1.25rem) 0;
+  border: var(--rule);
+  font-size: clamp(.8rem, 2.3cqi, 1.15rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -.04em;
 }
-.effects label:hover { border-color: currentColor; }
-.effects label:has(:checked) { background: #242523; color: white; border-color: #242523; }
-svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-output { float: right; text-transform: uppercase; font: .9rem monospace; color: #64645f; }
-.colors :is(button, label) {
-  width: min(11%, 3.25rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px solid #0002;
-  padding: 0;
+.effects label:has(:checked), #retry:hover { background: black; color: white; }
+svg { width: 1.4em; fill: none; stroke: currentColor; stroke-width: 2.7; }
+.colors { grid-template-columns: repeat(7, 1fr); margin-bottom: 0; }
+.colors :is(button, label) { position: relative; border: var(--rule); padding: 0; height: clamp(2.75rem, 8cqi, 4rem); }
+.colors label { background: linear-gradient(115deg, #ff513d 20%, #ffaf21 20% 40%, #28d499 40% 60%, #397dff 60% 80%, #ba67ff 80%); }
+.colors [aria-pressed=true]::after, .colors:not(:has([aria-pressed=true])) label::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: clamp(13px, 3cqi, 24px);
+  height: clamp(6px, 1.5cqi, 12px);
+  border: solid black;
+  border-width: 0 0 4px 4px;
+  transform: translateY(-20%) rotate(-45deg);
+  pointer-events: none;
 }
-.colors label { background: conic-gradient(#ff6161, #ffdb5b, #5edd70, #48d8fb, #685aff, #e866ef, #ff6161); }
-.colors [aria-pressed=true], .colors:not(:has([aria-pressed=true])) label {
-  box-shadow: 0 0 0 3px #faf9f5, 0 0 0 5px #242523;
+@media (hover: hover) {
+  fieldset :is(label, button):hover { box-shadow: inset 0 0 0 2px black; }
 }
-footer { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid #deded7; font: .8rem monospace; color: #676a66; }
+
+@container (max-width: 36rem) {
+  [role=status], legend, .strip { font-size: .78rem; }
+}
+@container (max-width: 30rem) {
+  .effects label { flex-direction: column; }
+}
+
+@media (max-height: 36rem) {
+  body { padding-block: .5rem; }
+  main { --space: 2svh; }
+  .strip { --pixel: min(14cqi, 16svh); }
+  .strip span { gap: .25rem; }
+  legend { margin-bottom: .3rem; }
+  .effects label { min-height: 2.75rem; padding: .4rem 0; gap: .25rem; }
+  .colors :is(button, label) { height: 2.75rem; }
+}
