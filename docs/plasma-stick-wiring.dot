@@ -1,0 +1,126 @@
+// ABOUTME: DC wiring for a USB-powered Plasma Stick and two 5 V WS2811 strands.
+// ABOUTME: Fixed positions in points. Gaps at crossings keep the two nets separate.
+// From the project root, render all three formats with Graphviz:
+// neato -n2 -Tsvg docs/plasma-stick-wiring.dot -o docs/plasma-stick-wiring.svg
+// neato -n2 -Tpng -Gdpi=144 docs/plasma-stick-wiring.dot -o docs/plasma-stick-wiring.png
+// neato -n2 -Tpdf -Gviewport=842,595,0.59 docs/plasma-stick-wiring.dot -o docs/plasma-stick-wiring.pdf
+digraph PlasmaStick {
+  graph [layout=neato, bgcolor="white", outputorder=edgesfirst, splines=line, pad=0.25, margin=0];
+  node [shape=plain, fontname="Lato", fontsize=18, fontcolor="#172e42", pin=true];
+  edge [dir=none, penwidth=3.5, color="#007d71"];
+
+  header [pos="376,922!", label=<<TABLE BORDER="0" CELLBORDER="0" WIDTH="730">
+    <TR><TD ALIGN="LEFT"><FONT COLOR="#007d71"><B>BLINKENLICHTEN   /   PROPOSED WIRING   /   DC ONLY</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="36"><B>Plasma Stick  ·  100 WS2811 pixels</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">One data chain   /   Two 50-pixel strands   /   Regulated 5 V DC</TD></TR>
+  </TABLE>>];
+  key [pos="1130,922!", label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="10">
+    <TR><TD><FONT COLOR="#c4363d"><B>━━  +5 V</B></FONT></TD><TD><FONT COLOR="#394a61"><B>━━  GND</B></FONT></TD><TD><FONT COLOR="#007d71"><B>━━▶  DATA</B></FONT></TD></TR>
+    <TR><TD COLSPAN="3">Dot = connection   ·   Gap = no connection</TD></TR>
+  </TABLE>>];
+
+  { node [shape=box, style="rounded,filled", fixedsize=true, label="", penwidth=2, height=3.25, width=5, color="#8ec5bd", fillcolor="#effaf7"];
+    board [pos="190,715!", color="#aac2d0", fillcolor="#f4f8fc"];
+    strandA [pos="700,715!"]; strandB [pos="1200,715!"];
+    supply [pos="150,408!", width=3.88889, height=3.5, color="#c5b697", fillcolor="#fff9ec"];
+  }
+  { node [fontsize=25];
+    controller [pos="190,790!", label=<<B>Plasma Stick 2040 W</B>>];
+    nameA [pos="700,790!", label=<<B>A  /  Pixels 1–50</B>>];
+    nameB [pos="1200,790!", label=<<B>B  /  Pixels 51–100</B>>];
+    rating [pos="150,448!", label=<<B>5 V DC  /  10 A</B>>];
+  }
+  usb [pos="190,753!", label="USB power  ·  GP15 → 5 V data"];
+  noPower [pos="142,706!", fontcolor="#a32c32", label=<<B>5V: leave open</B>>];
+  ground [pos="190,623!", label=<<B>GND</B>>];
+  part [pos="150,408!", label="MEAN WELL LRS-50-5"];
+  load [pos="150,325!", label="Full white estimate\n100 × 60 mA = 6 A"];
+  minus [pos="220,501!", label=<<B>4  ·  −V</B>>];
+  plus [pos="220,370!", fontcolor="#c4363d", label=<<B>5  ·  +V</B>>];
+
+  // Only the data path crosses from strand A to B here. Both share the ground bus.
+  { node [fontcolor="#007d71"];
+    data [pos="318,706!", label=<<B>DATA</B>>];
+    resistor [pos="445,706!", shape=box, color="#007d71", penwidth=2, margin="0.16,0.09", label=<<B>330 Ω</B>>];
+    pathA [pos="700,706!", label=<<B>DIN    →    WS2811    →    DOUT</B>>];
+    pathB [pos="1200,706!", label=<<B>DIN    →    WS2811    →    END</B>>];
+    link [pos="950,735!", label="50 → 51"];
+  }
+  near [pos="445,662!", fontsize=16, label="Near first DIN"];
+  gap [pos="950,662!", fontsize=16, fontcolor="#a32c32", label=<<B>NO +5 V</B>>];
+  { node [shape=point, label="", width=0, height=0, style=invis];
+    tx [pos="370,706!"]; dinA [pos="520,706!"]; doutA [pos="880,706!"]; dinB [pos="1020,706!"];
+  }
+  tx -> resistor; resistor -> dinA [dir=forward]; doutA -> dinB [dir=forward];
+
+  // One pair of conductors per injection point, not a series power connection.
+  { node [fontsize=17];
+    n1 [pos="600,658!", label="Pixel 1"]; n50 [pos="800,658!", label="Pixel 50"];
+    n51 [pos="1100,658!", label="Pixel 51"]; n100 [pos="1300,658!", label="Pixel 100"];
+    g1 [pos="630,623!", label="GND"]; g50 [pos="830,623!", label="GND"];
+    g51 [pos="1130,623!", label="GND"]; g100 [pos="1330,623!", label="GND"];
+    node [fontcolor="#c4363d"];
+    p1 [pos="570,623!", label="+5 V"]; p50 [pos="770,623!", label="+5 V"];
+    p51 [pos="1070,623!", label="+5 V"]; p100 [pos="1270,623!", label="+5 V"];
+  }
+  { node [shape=point, width=0.12, color="#394a61", label=""];
+    boardG [pos="190,598!"]; psG [pos="290,501!"];
+    end1 [pos="630,598!"]; end50 [pos="830,598!"]; end51 [pos="1130,598!"]; end100 [pos="1330,598!"];
+    j1 [pos="630,501!"]; j50 [pos="830,501!"]; j51 [pos="1130,501!"]; j100 [pos="1330,501!"];
+  }
+  { node [shape=point, width=0, height=0, style=invis, label=""];
+    bend [pos="190,560!"]; turn [pos="355,560!"];
+    low1 [pos="570,491!"]; high1 [pos="570,511!"]; low50 [pos="770,491!"]; high50 [pos="770,511!"];
+    low51 [pos="1070,491!"]; high51 [pos="1070,511!"]; low100 [pos="1270,491!"]; high100 [pos="1270,511!"];
+  }
+  { edge [color="#394a61"];
+    common [shape=point, width=0.12, color="#394a61", label="", pos="355,501!"];
+    boardG -> bend -> turn -> common;
+    psG -> common -> j1 -> j50 -> j51 -> j100;
+    j1 -> end1; j50 -> end50; j51 -> end51; j100 -> end100;
+  }
+  bus [pos="925,532!", label=<<B>COMMON GROUND</B>>];
+
+  { node [shape=box, style="rounded,filled", color="#c4363d", fillcolor="#fff4f3", penwidth=2, margin="0.20,0.12", fontcolor="#a32c32"];
+    f1 [pos="470,416!", label=<<B>F1  /  A</B>>]; f2 [pos="470,324!", label=<<B>F2  /  B</B>>];
+  }
+  { node [shape=point, width=0.12, color="#c4363d", label=""];
+    psV [pos="290,370!"]; split [pos="355,370!"];
+    v1 [pos="570,598!"]; v50 [pos="770,598!"]; v51 [pos="1070,598!"]; v100 [pos="1270,598!"];
+    feed1 [pos="570,416!"]; feed50 [pos="770,416!"]; feed51 [pos="1070,324!"]; feed100 [pos="1270,324!"];
+    node [width=0, height=0, style=invis];
+    top [pos="355,416!"]; bottom [pos="355,324!"];
+  }
+  { edge [color="#c4363d"];
+    psV -> split; split -> top -> f1 -> feed1 -> feed50; split -> bottom -> f2 -> feed51 -> feed100;
+    feed1 -> low1; high1 -> v1; feed50 -> low50; high50 -> v50;
+    feed51 -> low51; high51 -> v51; feed100 -> low100; high100 -> v100;
+  }
+  a [pos="670,446!", fontcolor="#a32c32", label=<<B>A  ·  1 + 50</B>>];
+  b [pos="1170,354!", fontcolor="#a32c32", label=<<B>B  ·  51 + 100</B>>];
+  routing [pos="855,268!", label="Run +5 V and GND together to each end of each strand. Keep the two fused +5 V feeds separate."];
+
+  { node [shape=box, style="rounded,filled", color="#eef3f6", fillcolor="#eef3f6", fixedsize=true, width=6.1, height=2.65, fontsize=17];
+    note1 [pos="230,130!", label=<<TABLE BORDER="0" CELLBORDER="0" WIDTH="406">
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#007d71"><B>01   /   Controller</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">Use DATA and GND only. The 5V terminal</TD></TR>
+      <TR><TD ALIGN="LEFT">connects to USB power. Do not connect it</TD></TR>
+      <TR><TD ALIGN="LEFT">to the LED supply. The board shifts the</TD></TR>
+      <TR><TD ALIGN="LEFT">data level to 5 V. Set LED_COUNT to 100.</TD></TR>
+    </TABLE>>];
+    note2 [pos="695,130!", label=<<TABLE BORDER="0" CELLBORDER="0" WIDTH="406">
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#007d71"><B>02   /   Strands</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">Link 50 to 51 with data and GND only.</TD></TR>
+      <TR><TD ALIGN="LEFT">At each strand input, add a 1000 µF / 10 V</TD></TR>
+      <TR><TD ALIGN="LEFT">capacitor across the power wires. Connect</TD></TR>
+      <TR><TD ALIGN="LEFT">+ to +5 V and the negative stripe to GND.</TD></TR>
+    </TABLE>>];
+    note3 [pos="1160,130!", label=<<TABLE BORDER="0" CELLBORDER="0" WIDTH="406">
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#007d71"><B>03   /   Supply</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">Have an electrician install the mains side.</TD></TR>
+      <TR><TD ALIGN="LEFT">Check for 5 V DC. Allow 3 A per strand.</TD></TR>
+      <TR><TD ALIGN="LEFT">Fit DC fuses close to +V. Protect the lowest</TD></TR>
+      <TR><TD ALIGN="LEFT">rated wire or connector on each branch.</TD></TR>
+    </TABLE>>];
+  }
+}
